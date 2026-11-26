@@ -1,7 +1,7 @@
 [project]
 name = "jwash"
 version = "0.1.0"
-description = "Add your description here"
+description = "Hostel laundry and digital wardrobe tracker with Flask and SQLite"
 authors = [
     { name = "Akshay dubey", email = "dubeyakshay30042006@gmail.com" }
 ]

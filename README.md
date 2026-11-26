@@ -1,76 +1,55 @@
 # JWASH
 
-Hostel laundry & digital wardrobe tracker built around campus laundry rules — every student has a permanent 4-digit Laundry ID that determines their two weekly drop-off/pickup slot days (with Sunday closed campus-wide).
+Laundry tracker built for a campus system where each student has a fixed 4‑digit Laundry ID that determines the two days per week for drop‑off and pick‑up (Sunday is off for everyone).
 
-## Features
+## What it does
 
-- **Real Authentication & Roles**:
-  - Students can register or sign in with their 4-digit Laundry ID and password (plus update their room/hostel number).
-  - Laundry Staff sign in to a dedicated Staff Desk session.
-- **Server-Persisted Digital Wardrobe**:
-  - Upload garment photos once (`PNG`, `JPG`, `WEBP`, `GIF` up to 8 MB) with category and color tags.
-  - Files are stored on disk under `uploads/` and metadata in SQLite (`instance/jwash.db`), with search, category filters, and photo lightbox.
-- **Laundry Orders & Scannable QR Ticket Stubs**:
-  - Bundle saved wardrobe garments into an order with optional wash/bag notes.
-  - Every order gets a unique ticket key (`JW-<ID>-<HASH>`), a server-generated SVG QR code (`/api/orders/<id>/qr.svg`), and a 4-step stage tracker (`Submitted` -> `Received` -> `Ready` -> `Delivered`).
-  - Students can cancel `pending` orders before staff confirm receipt.
-- **Lost & Found Workflow**:
-  - Look up orders by 4-digit Laundry ID, select missing garment(s) linked to saved photos, and file a lost claim.
-  - Staff can track (`open` -> `investigating` -> `resolved`) and add resolution notes.
-- **Staff Desk**:
-  - Live summary KPIs (`Total`, `Pending`, `Received`, `Ready`, `Open Lost Claims`), search by Laundry ID / student / room / order key, stage filtering, quick stage advancement, and claim resolution modal.
+- Students register or sign in with their 4 digit Laundry ID and password, and can update their room number anytime.
+- Based on your Laundry ID, the app shows your 2 weekly slot days and whether today is one of them.
+- **Wardrobe**: upload a photo of a garment once (with category and optional color). Photos are saved on the server so you don't have to re-upload them for future orders.
+- **New Order**: pick garments from your wardrobe, add optional wash/bag notes, and submit. Each order gets a ticket stub and a scannable QR code. Pending orders can be cancelled before staff mark them received.
+- **Staff Desk**: staff log in separately to search/filter all orders, move them through `Pending -> Received -> Ready -> Delivered`, inspect garment photos, and manage lost claims.
+- **Lost & Found**: look up any 4 digit Laundry ID, select the missing garment(s) linked to their saved photo, and file a claim that staff can investigate and mark resolved.
 
-## Tech Stack
+## About the slot days
 
-- **Backend**: Python, Flask, SQLite, Werkzeug password hashing, `qrcode` (SVG)
-- **Frontend**: Vanilla HTML, CSS, and JavaScript (`static/`)
+Which 2 days an ID gets is calculated with `int(laundry_id) % 3` in `src/jwash/db.py` (`get_slot_days`), which skips sunday. Swap it for the actual slot mapping from your laundry office if needed.
 
-## Running Locally
+## Tech used
 
-Using [uv](https://docs.astral.sh/uv/):
+- Backend: Python, Flask, SQLite, `qrcode`
+- Frontend: HTML, CSS, vanilla JS (`static/`)
+
+## How to run it
+
+Using `uv`:
 
 ```bash
 uv sync
 uv run jwash
 ```
 
-Or with standard `venv` + `pip`:
+Or with `venv` and `pip`:
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+# Linux/Mac: source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
 ```
 
-Open `http://127.0.0.1:5000` in your browser.
+Then open `http://127.0.0.1:5000` in your browser.
 
-### Demo Accounts (seeded automatically on first run)
+### Demo accounts
 
-- **Student**: Laundry ID `2464` / Password `student123`
-- **Staff**: Username `staff` / Password `staff123`
+Seeded automatically on first run if the database is empty:
 
-## Running Tests
+- Student: Laundry ID `2464` / password `student123`
+- Staff: username `staff` / password `staff123`
+
+## Tests
 
 ```bash
 uv run pytest -v
-```
-
-## Project Structure
-
-```text
-├── app.py                   # Convenience runner
-├── pyproject.toml           # Project dependencies & entrypoint
-├── requirements.txt         # Exported pip requirements
-├── src/jwash/
-│   ├── __init__.py          # Package entrypoint
-│   ├── app.py               # Flask app factory & REST API routes
-│   └── db.py                # SQLite schema, seed data & serialization
-├── static/
-│   ├── index.html           # SPA markup
-│   ├── style.css            # Styling
-│   └── script.js            # Frontend state & API integration
-└── tests/
-    └── test_app.py          # Pytest API test suite
 ```

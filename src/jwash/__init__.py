@@ -1,14 +1,9 @@
-"""JWASH — Campus hostel laundry tracker package."""
-
-from __future__ import annotations
-
 import os
 
 from .app import create_app
 
 
-def main() -> None:
-    """Run the JWASH development server."""
+def main():
     app = create_app()
     port = int(os.environ.get("PORT", "5000"))
     host = os.environ.get("HOST", "127.0.0.1")

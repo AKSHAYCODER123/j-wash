@@ -1,4 +1,4 @@
-/* JWASH — Frontend application wired to Flask + SQLite backend */
+/* frontend logic for jwash */
 
 const CATEGORIES = [
   "All",
@@ -18,7 +18,7 @@ const STAGE_LABELS = {
   delivered: "Delivered",
 };
 const STAGE_FULL_LABELS = {
-  pending: "Submitted — waiting for staff",
+  pending: "Submitted - waiting for staff",
   received: "Received by laundry",
   ready: "Ready for pickup",
   delivered: "Delivered",
@@ -140,7 +140,7 @@ function openQrModal(order) {
   wrap.innerHTML =
     `<img src="${escapeHtml(order.qrUrl)}" alt="QR Code for ${escapeHtml(order.key)}">` +
     `<p class="mono" style="margin:12px 0 4px 0;font-weight:700;">${escapeHtml(order.key)}</p>` +
-    `<p style="margin:0;color:var(--text-muted);font-size:0.85rem;">Laundry ID <b>${escapeHtml(order.laundryId)}</b> &middot; ${escapeHtml(order.studentName)} (${escapeHtml(order.room)})</p>`;
+    `<p style="margin:0;color:var(--text-muted);font-size:0.85rem;">Laundry ID <b>${escapeHtml(order.laundryId)}</b> | ${escapeHtml(order.studentName)} (${escapeHtml(order.room)})</p>`;
   openModal("Laundry Ticket QR", wrap);
 }
 
@@ -330,9 +330,9 @@ function renderSlotBanner() {
 
   let statusMsg = "";
   if (today === "Sunday") {
-    statusMsg = '<span class="slot-warning">Today is Sunday — laundry point is closed campus-wide.</span>';
+    statusMsg = '<span class="slot-warning">Today is Sunday, laundry point is closed campus-wide.</span>';
   } else if (days.includes(today)) {
-    statusMsg = '<span class="slot-ok">Today is your scheduled pickup/dropoff slot!</span>';
+    statusMsg = '<span class="slot-ok">Today is your scheduled pickup/dropoff slot.</span>';
   } else {
     statusMsg = '<span class="slot-warning">Today is not your slot day.</span>';
   }
@@ -349,7 +349,7 @@ function renderSlotBanner() {
 
   banner.innerHTML =
     `<div class="slot-info">` +
-      `<div>Laundry ID <b class="mono">${escapeHtml(state.user.laundryId)}</b> &middot; <b>${escapeHtml(state.user.name)}</b> (${escapeHtml(state.user.room)}) &middot; Slot: <b>${escapeHtml(days)}</b></div>` +
+      `<div>Laundry ID <b class="mono">${escapeHtml(state.user.laundryId)}</b> | <b>${escapeHtml(state.user.name)}</b> (${escapeHtml(state.user.room)}) | Slot: <b>${escapeHtml(days)}</b></div>` +
       `<div>${statusMsg}</div>` +
     `</div>` +
     `<div class="slot-banner-right">` +
@@ -754,8 +754,8 @@ function makeTicket(order, opts = {}) {
     `<div class="ticket-body">` +
       `<div class="ticket-top-row">` +
         `<div>` +
-          `<div class="ticket-name">${escapeHtml(order.studentName)} &middot; Room ${escapeHtml(order.room)}</div>` +
-          `<div class="ticket-meta">Submitted ${escapeHtml(formatDate(order.createdAt))} &middot; ${items.length} item(s) &middot; Slot: ${escapeHtml(order.slotDays)}</div>` +
+          `<div class="ticket-name">${escapeHtml(order.studentName)} - Room ${escapeHtml(order.room)}</div>` +
+          `<div class="ticket-meta">Submitted ${escapeHtml(formatDate(order.createdAt))} - ${items.length} item(s) - Slot: ${escapeHtml(order.slotDays)}</div>` +
         `</div>` +
         `<span class="status-pill ${statusClass}">${escapeHtml(statusText)}</span>` +
       `</div>` +
@@ -895,7 +895,7 @@ function buildLostForm(order) {
     const resolved = order.lostReport.status === "resolved";
     wrap.innerHTML =
       `<div class="lost-report-box ${resolved ? "resolved" : ""}">` +
-        `<b>Status: ${escapeHtml(order.lostReport.status.toUpperCase())}</b> &middot; Missing: ${missingItems || "Garment"}<br>` +
+        `<b>Status: ${escapeHtml(order.lostReport.status.toUpperCase())}</b> | Missing: ${missingItems || "Garment"}<br>` +
         `Report: "${escapeHtml(order.lostReport.note)}"` +
         (order.lostReport.staffNote ? `<br>Staff note: "${escapeHtml(order.lostReport.staffNote)}"` : "") +
       `</div>`;
@@ -1123,7 +1123,7 @@ function openLostResolutionModal(order) {
 
   const form = document.createElement("form");
   form.innerHTML =
-    `<p style="margin:0 0 10px 0;font-size:0.86rem;">Order <b class="mono">${escapeHtml(order.key)}</b> &middot; ${escapeHtml(order.studentName)} (${escapeHtml(order.laundryId)})</p>` +
+    `<p style="margin:0 0 10px 0;font-size:0.86rem;">Order <b class="mono">${escapeHtml(order.key)}</b> | ${escapeHtml(order.studentName)} (${escapeHtml(order.laundryId)})</p>` +
     `<div class="ticket-garment-row" style="margin-bottom:12px;">${thumbs}</div>` +
     `<p style="margin:0 0 12px 0;font-size:0.85rem;background:var(--surface-muted);padding:8px 10px;border-radius:4px;"><b>Student report:</b> ${escapeHtml(order.lostReport.note)}</p>` +
     `<label class="field"><span>Claim Status</span>` +

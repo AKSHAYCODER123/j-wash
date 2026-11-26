@@ -1,7 +1,3 @@
-"""SQLite database setup, helpers, and initial demo seed data for JWASH."""
-
-from __future__ import annotations
-
 import json
 import sqlite3
 from datetime import datetime, timezone
@@ -184,22 +180,22 @@ def init_db(seed: bool = True) -> None:
 
     now = utc_now_iso()
 
-    # Seed staff account
+    # seed staff account
     db.execute(
         """
         INSERT INTO users (role, laundry_id, username, name, room, password_hash, created_at)
         VALUES (?, ?, ?, ?, ?, ?, ?)
         """,
-        ("staff", None, "staff", "Ramesh (Laundry Desk)", "Laundry Point", generate_password_hash("staff123"), now),
+        ("staff", None, "staff", "Laundry Desk", "Laundry Point", generate_password_hash("staff123"), now),
     )
 
-    # Seed student accounts
+    # seed student accounts
     cur1 = db.execute(
         """
         INSERT INTO users (role, laundry_id, username, name, room, password_hash, created_at)
         VALUES (?, ?, ?, ?, ?, ?, ?)
         """,
-        ("student", "2464", None, "Aarav Sharma", "H3-214", generate_password_hash("student123"), now),
+        ("student", "2464", None, "Rohit Verma", "H3-214", generate_password_hash("student123"), now),
     )
     student1_id = cur1.lastrowid
 
@@ -208,11 +204,11 @@ def init_db(seed: bool = True) -> None:
         INSERT INTO users (role, laundry_id, username, name, room, password_hash, created_at)
         VALUES (?, ?, ?, ?, ?, ?, ?)
         """,
-        ("student", "1083", None, "Priya Nair", "H2-109", generate_password_hash("student123"), now),
+        ("student", "1083", None, "Sneha Gupta", "H2-109", generate_password_hash("student123"), now),
     )
     student2_id = cur2.lastrowid
 
-    # Seed garments for demo student 2464
+    # seed garments
     demo_garments = [
         ("g_demo_1", student1_id, "Blue Oxford Shirt", "Shirts", "Sky Blue", "demo_blue_shirt.svg", now),
         ("g_demo_2", student1_id, "Navy Hostel Hoodie", "Ethnic & Winter", "Navy", "demo_navy_hoodie.svg", now),
@@ -229,13 +225,13 @@ def init_db(seed: bool = True) -> None:
         demo_garments,
     )
 
-    # Seed orders
+    # seed orders
     db.execute(
         """
         INSERT INTO orders (id, user_id, laundry_id, student_name, room, stage, notes, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
-        ("JW-2464-01", student1_id, "2464", "Aarav Sharma", "H3-214", "ready", "Gentle wash on shirt", now, now),
+        ("JW-2464-01", student1_id, "2464", "Rohit Verma", "H3-214", "ready", "Gentle wash on shirt", now, now),
     )
     db.executemany(
         """
@@ -253,7 +249,7 @@ def init_db(seed: bool = True) -> None:
         INSERT INTO orders (id, user_id, laundry_id, student_name, room, stage, notes, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
-        ("JW-1083-01", student2_id, "1083", "Priya Nair", "H2-109", "pending", "Bag tied with yellow ribbon", now, now),
+        ("JW-1083-01", student2_id, "1083", "Sneha Gupta", "H2-109", "pending", "Bag tied with yellow ribbon", now, now),
     )
     db.executemany(
         """

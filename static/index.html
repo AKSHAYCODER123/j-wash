@@ -3,20 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JWASH — Campus Hostel Laundry Tracker</title>
+  <title>JWASH - Laundry Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="site-header">
     <div class="header-brand">
+      <svg class="brand-icon" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2" y="2" width="32" height="32" rx="6" ry="6" stroke="currentColor" stroke-width="2" fill="none"/>
+        <circle cx="18" cy="20" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+        <circle cx="18" cy="20" r="5" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <circle cx="26" cy="8" r="2" fill="currentColor"/>
+      </svg>
       <div class="wordmark">
         <span class="wordmark-token">J</span><span class="wordmark-stamp">WASH</span>
       </div>
-      <span class="wordmark-sub">Hostel Laundry &amp; Wardrobe Tracker</span>
+      <span class="wordmark-sub">Laundry &amp; Wardrobe Tracker</span>
     </div>
     <nav class="tabs" id="tabs" aria-label="Primary navigation"></nav>
   </header>
@@ -28,16 +35,16 @@
     <section class="view active" id="view-login">
       <div class="login-wrap">
         <h2>Sign in to JWASH</h2>
-        <p class="hint">Track hostel laundry by your permanent 4-digit Laundry ID, reuse garment photos from your digital wardrobe, and verify tickets with QR stubs.</p>
+        <p class="hint">Track your laundry with your 4-digit Laundry ID, save garment photos in your digital wardrobe, and verify tickets with QR codes.</p>
 
         <div class="role-cards">
           <button type="button" class="role-card active" id="role-student">
-            <span class="role-icon">S</span>
+            <span class="role-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M12 13c-5 0-8 2.5-8 5v1h16v-1c0-2.5-3-5-8-5z"/></svg></span>
             <span class="role-title">Student</span>
             <span class="role-sub">Wardrobe, orders, lost items</span>
           </button>
           <button type="button" class="role-card" id="role-staff">
-            <span class="role-icon">L</span>
+            <span class="role-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l1 1v5h3a1 1 0 0 1 1 1v1H7V9a1 1 0 0 1 1-1h3V3l1-1z"/><path d="M9 11v10h2v-4h2v4h2V11H9z"/></svg></span>
             <span class="role-title">Laundry Staff</span>
             <span class="role-sub">Verify bags, stages &amp; lost claims</span>
           </button>
@@ -67,7 +74,7 @@
           <form id="student-register-form" hidden>
             <label class="field">
               <span>Full Name</span>
-              <input type="text" id="reg-name" placeholder="e.g. Aarav Sharma" required>
+              <input type="text" id="reg-name" placeholder="e.g. John Doe" required>
             </label>
             <div class="field-row">
               <label class="field">
@@ -120,7 +127,7 @@
       <div class="view-head">
         <div>
           <h2>My Digital Wardrobe</h2>
-          <p class="hint">Upload a photo of a garment once — it's saved on the server and reused for every laundry submission.</p>
+          <p class="hint">Upload a photo of a garment once - it's saved on the server and reused for every laundry submission.</p>
         </div>
       </div>
 
@@ -148,7 +155,7 @@
         </div>
 
         <label class="field">
-          <span>Photo (PNG, JPG, WEBP, GIF — up to 8 MB)</span>
+          <span>Photo (PNG, JPG, WEBP, GIF - up to 8 MB)</span>
           <div class="dropzone" id="garment-dropzone">
             <input type="file" id="input-garment-photo" accept="image/png,image/jpeg,image/webp,image/gif" required>
             <div class="dropzone-inner" id="garment-dropzone-inner">
@@ -300,7 +307,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>JWASH — Campus Hostel Laundry Tracker</p>
+    <p>JWASH - Laundry Tracker</p>
   </footer>
 
   <!-- Reusable Modal -->
